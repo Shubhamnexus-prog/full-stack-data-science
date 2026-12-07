@@ -1,14 +1,13 @@
 
 from fastapi import FastAPI
 
-app = FastAPI(
-    title="My First FastAPI Project",
-    description="Learning FastAPI with practical examples",
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc"
-)
+app = FastAPI()
 
 @app.get("/")
-def hello_world():
-    return {"message": "Hello World"}
+def home():
+    return {"message": "FastAPI is running successfully!"}
+
+@app.get("/about")
+def about():
+    return {"message": "Welcome to my FastAPI project"}
+
